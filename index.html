@@ -46,6 +46,11 @@ input[aria-invalid=true]{border:2px solid var(--er)}
 .b{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;min-height:44px;padding:8px 14px;font-size:15px}
 .p{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
 .pad{padding:14px}.pad h2{font-size:17px;margin:0 0 4px}.pad p{margin:0;color:var(--mu);font-size:14px}
+nav{display:flex;gap:6px;margin-bottom:12px}nav button{flex:1;padding:8px 4px}nav [aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:var(--bg);font-weight:600}
+select{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);padding:8px;font:inherit;font-size:16px}
+.pad label{display:block;font-size:14px;margin:12px 0 4px}.pad .y{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center;border-top:1px solid var(--bd);padding:8px 0;margin:0}.y small{display:block;color:var(--mu)}.y select{direction:ltr}
+.big{display:block;font-size:52px;line-height:1.2;font-variant-numeric:tabular-nums}
+.pr{margin-top:12px;font-size:17px;font-variant-numeric:tabular-nums}.pr th{font-size:14px;color:var(--mu);font-weight:500;border:0}.pr td{padding:10px 6px}.pr td:first-child,.pr td:last-child{font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px;text-align:center;border-top:1px solid var(--bd)}td{direction:ltr}
 </style>
 </head>
@@ -55,6 +60,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px;text-
 <div><span>التراكمي من 5</span><b id="cum">-</b></div>
 <div class="t"><span id="ln">الفصلي</span><b id="sem">-</b></div>
 <p id="inf" role="status"></p></div>
+<nav aria-label="الصفحات"><button class="b" data-p="0">درجاتي</button><button class="b" data-p="1">توقعات</button><button class="b" data-p="2">التخرج</button></nav>
+<section hidden><div class="card pad"><h2>كم يصير معدلك مع كل تقدير؟</h2><p>اختر المادة الكبيرة، وتشوف معدل سنتها والتراكمي لو جبت فيها كل تقدير.</p>
+<label for="pc">المادة</label><select id="pc"></select><table class="pr"><thead><tr><th>لو جبت</th><th>معدل السنة</th><th>التراكمي</th></tr></thead><tbody id="pt"></tbody></table><p id="pn"></p></div></section>
+<section hidden><div class="card pad"><h2>معدلك عند التخرج</h2><b class="big" id="gg">-</b><p id="gn"></p>
+<label for="ga">لو جبت في كل اللي باقي</label><select id="ga"></select><p style="margin:14px 0 6px">أو غيّر كل سنة لحالها:</p><div id="gy"></div></div></section>
+<section>
 <div id="ts"></div>
 <button class="b p" id="add" style="width:100%;margin-bottom:12px">إضافة فصل</button>
 <div class="card pad"><h2>احفظ نسخة من درجاتك</h2>
@@ -62,6 +73,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px;text-
 <div class="bs"><button class="b" id="cp">نسخ رابط درجاتي</button><button class="b" id="rs">استرجاع من رابط</button></div>
 <p id="msg" role="status" style="margin-top:8px"></p></div>
 <details class="card"><summary><h2>سلم الدرجات</h2></summary><div class="in"><table><thead><tr><th>الدرجة</th><th>التقدير</th><th>النقاط</th></tr></thead><tbody id="sc"></tbody></table></div></details>
+</section>
 </main>
 <script>
 // سلم جامعة الإمام عبدالرحمن بن فيصل (MBBS Student Handbook)
@@ -71,8 +83,11 @@ const PLAN=()=>[
 {n:"سنة أولى، المستوى 1",o:"",c:[c("English 101",5),c("Biology",2),c("Chemistry",1),c("Physics",1),c("العقيدة والأسرة",2),c("Computer Skills",2),c("Learning Skills",2)]},
 {n:"سنة أولى، المستوى 2",o:"",c:[c("English 101",2),c("English 102",3),c("Biology",1),c("Chemistry",1),c("Physics",1),c("المهارات اللغوية",2),c("الصحة واللياقة",1),c("Communication Skills",2)]},
 {n:"سنة ثانية",o:"",c:[c("MED 201",40),c("تاريخ المملكة",2),c("الأخلاق والقيم",2)]},
-{n:"سنة ثالثة",o:"",c:[c("MED 301",40),c("ريادة الأعمال",2)]}];
-const K="gpa-v1",$=i=>document.getElementById(i);
+{n:"سنة ثالثة",o:"",c:[c("MED 301",40),c("ريادة الأعمال",2)]},
+{n:"سنة رابعة",o:"",c:[c("MED 401",40)]},
+{n:"سنة خامسة",o:"",c:[c("Woman Health",8),c("Child Health",8),c("Mental Health",8),c("Family Medicine",8),c("Health Service Management",2),c("Health Economics",2)]},
+{n:"سنة سادسة",o:"",c:[c("Internal Medicine",8),c("Geriatrics",4),c("Forensic Medicine",3),c("Emergency Medicine",8),c("Surgery",8),c("Research Project",5),c("Selective Rotation",4)]}];
+const K="gpa-v2",$=i=>document.getElementById(i);
 const en=s=>String(s).trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫,،]/g,".").replace(/[٪%]/g,"");
 const num=s=>{s=en(s);return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
 // null = فاضي، undefined = غلط. الأرقام من 5 وتحت مرفوضة لأنها غالبًا نقاط مو درجة من 100
@@ -82,6 +97,8 @@ const hrs=s=>{const v=num(s);return v>0&&v<=100?v:NaN};
 const over=s=>{if(!en(s))return null;const v=num(s);return v>=1&&v<=5?v:undefined};
 function calc(t){let h=0,p=0,all=0;for(const x of t.c){const w=hrs(x.h),g=grade(x.g);if(!w)continue;all+=w;if(g){h+=w;p+=w*g[2]}}
  const o=over(t.o);return o?{h:all,p:all*o}:{h,p}}
+const total=a=>a.map(calc).reduce((x,y)=>({h:x.h+y.h,p:x.p+y.p}),{h:0,p:0});
+const left=t=>over(t.o)?0:t.c.reduce((a,x)=>a+(grade(x.g)?0:hrs(x.h)||0),0);
 const f=(p,h)=>h?(Math.round((p/h+1e-9)*100)/100).toFixed(2):"-";
 console.assert(f(48.25,12)==="4.02"&&f(94.25,24)==="3.93"&&grade("89.9")[1]==="B+"&&grade("٩٥")[2]===5&&grade("4.5")===undefined,"gpa self-check");
 
@@ -90,7 +107,7 @@ function clean(a){if(!Array.isArray(a))throw 0;const s=v=>String(v??"").slice(0,
 const enc=a=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");
 const dec=s=>clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0)))));
 let D,canSave=true;
-try{const r=localStorage.getItem(K);D=r?clean(JSON.parse(r)):PLAN()}catch(e){D=PLAN()}
+try{const r=localStorage.getItem(K);const v1=localStorage.getItem("gpa-v1");D=r?clean(JSON.parse(r)):v1?[...clean(JSON.parse(v1)),...PLAN().slice(4)]:PLAN()}catch(e){D=PLAN()}
 function save(){try{localStorage.setItem(K,JSON.stringify(D));canSave=true}catch(e){canSave=false}}
 
 function el(t,a={},...k){const e=document.createElement(t);for(const i in a)i in e?e[i]=a[i]:e.setAttribute(i,a[i]);e.append(...k);return e}
@@ -114,7 +131,29 @@ function draw(open){U=[];$("ts").replaceChildren(...D.map((t,ti)=>{
   el("div",{className:"bs"},el("button",{className:"b",textContent:"إضافة مادة",onclick(){t.c.push(c("",""));save();draw(ti);[...$("ts").children[ti].querySelectorAll(".row")].at(-1).querySelector("input").focus()}}),
    el("button",{className:"b",textContent:"تغيير اسم الفصل",onclick(){const n=prompt("اسم الفصل",t.n);if(n){t.n=n.slice(0,80);save();upd()}}}),
    el("button",{className:"b",textContent:"حذف الفصل",onclick(){if(confirm("تحذف "+t.n+" بكل درجاته؟")){D.splice(ti,1);save();draw()}}}))))}));upd()}
-function upd(){U.forEach(u=>u());let p=0,h=0,last;for(const t of D){const r=calc(t);p+=r.p;h+=r.h;if(r.h)last=[t,r]}
+const opts=()=>S.slice(0,8).map(r=>el("option",{textContent:r[1],value:r[1]}));
+let pick="";
+function predict(){const big=[];D.forEach((t,ti)=>t.c.forEach((x,ci)=>{if(hrs(x.h)>=20)big.push([ti,ci])}));
+ const s=$("pc"),k=b=>b.join();const free=big.filter(b=>D[b[0]].c[b[1]].g===""&&!over(D[b[0]].o));
+ const cur=big.find(b=>k(b)===pick)||free.find(b=>D[b[0]].c[b[1]].n==="MED 301")||free[0]||big[0];
+ s.replaceChildren(...big.map(b=>el("option",{value:k(b),textContent:D[b[0]].c[b[1]].n+" ("+hrs(D[b[0]].c[b[1]].h)+" ساعة)، "+D[b[0]].n})));
+ if(!cur){$("pt").replaceChildren();$("pn").textContent="ما فيه مادة ساعاتها 20 أو أكثر.";return}
+ s.value=k(cur);const [ti,ci]=cur;
+ $("pt").replaceChildren(...S.slice(0,8).map(r=>{const d=clean(D);d[ti].o="";d[ti].c[ci].g=r[1];const y=calc(d[ti]),a=total(d);
+  return el("tr",{},...[r[1],f(y.p,y.h),f(a.p,a.h)].map(v=>el("td",{textContent:v})))}));
+ const m=D.filter((t,i)=>i<ti&&left(t)).map(t=>t.n),o=D[ti].c.filter((x,i)=>i!==ci&&!grade(x.g)).map(x=>x.n);
+ $("pn").textContent=(m.length?"التراكمي هنا ناقص لأنك ما كملت درجات: "+m.join("، ")+". ":"")+(o.length?"ما دخلت في الحساب: "+o.join("، ")+".":"")}
+const Y=new Map();
+function grad(){const w=D.map((t,i)=>[t,i,left(t)]).filter(q=>q[2]),b=total(D);let p=b.p,h=b.h;
+ for(const [t,,l] of w){p+=l*grade(Y.get(t)||$("ga").value)[2];h+=l}
+ $("gg").textContent=f(p,h);$("gn").textContent=w.length?"عندك درجات "+b.h+" ساعة، والباقي "+(h-b.h)+" ساعة من أصل "+h+".":"عبيت كل الدرجات، وهذا معدلك النهائي.";
+ $("gy").replaceChildren(...w.map(([t,i,l])=>{const s=el("select",{id:"y"+i},...opts());s.value=Y.get(t)||$("ga").value;s.onchange=()=>{Y.set(t,s.value);grad();$("y"+i).focus()};
+  return el("label",{className:"y",htmlFor:"y"+i},el("span",{},t.n,el("small",{textContent:"باقي "+l+" ساعة"})),s)}))}
+$("ga").append(...opts());$("ga").onchange=()=>{Y.clear();grad()};$("pc").onchange=()=>{pick=$("pc").value;predict()};
+const tabs=[...document.querySelectorAll("nav button")],pages=[...document.querySelectorAll("section")],order=[2,0,1];
+function show(n){tabs.forEach((b,i)=>b.setAttribute("aria-pressed",i===n));pages.forEach((s,i)=>s.hidden=i!==order[n])}
+tabs.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+function upd(){U.forEach(u=>u());predict();grad();let p=0,h=0,last;for(const t of D){const r=calc(t);p+=r.p;h+=r.h;if(r.h)last=[t,r]}
  $("cum").textContent=f(p,h);$("sem").textContent=last?f(last[1].p,last[1].h):"-";$("ln").textContent=last?last[0].n:"الفصلي";
  $("inf").textContent=!canSave?"تنبيه: المتصفح مانع الحفظ. لا تعتمد عليه، أو افتحه بدون التصفح الخاص.":h?"محسوب على "+h+" ساعة. المواد الفاضية ما تنحسب.":"افتح أي فصل تحت وعب درجاتك، وتنحفظ لحالها."}
 $("add").onclick=()=>{D.push({n:"فصل "+(D.length+1),o:"",c:[c("","")]});save();draw(D.length-1);$("ts").lastChild.scrollIntoView({block:"center"})};
