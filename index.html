@@ -46,9 +46,12 @@ input[aria-invalid=true]{border:2px solid var(--er)}
 .b{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;min-height:44px;padding:8px 14px;font-size:15px}
 .p{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
 .pad{padding:14px}.pad h2{font-size:17px;margin:0 0 4px}.pad p{margin:0;color:var(--mu);font-size:14px}
-nav{display:flex;gap:6px;margin-bottom:12px}nav button{flex:1;padding:8px 4px}nav [aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:var(--bg);font-weight:600}
+nav{display:flex;gap:6px;margin-bottom:12px}nav button{flex:1;padding:8px 2px;display:grid;justify-items:center;gap:2px;font-size:14px}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav [aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:var(--bg);font-weight:600}
 select{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);padding:8px;font:inherit;font-size:16px}
 .pad label{display:block;font-size:14px;margin:12px 0 4px}.pad .y{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center;border-top:1px solid var(--bd);padding:8px 0;margin:0}.y small{display:block;color:var(--mu)}.y select{direction:ltr}
+.a{display:grid;grid-template-columns:minmax(0,1fr) 72px 20px 64px;gap:6px;align-items:center;margin-bottom:6px;font-size:15px}.a small{display:block;color:var(--mu);font-size:13px}.a span+input,.a input{text-align:center}.a i{font-style:normal;text-align:center;color:var(--mu)}.a.e{grid-template-columns:minmax(0,1fr) 72px 36px}.a.e input:first-child{text-align:start}
+h3{display:flex;justify-content:space-between;font-size:15px;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--bd)}h3 span{font-weight:500;color:var(--mu);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.st span{font-size:13px;color:var(--mu)}.st b{display:block;font-size:22px;color:var(--tx);font-variant-numeric:tabular-nums}
 .big{display:block;font-size:52px;line-height:1.2;font-variant-numeric:tabular-nums}
 .pr{margin-top:12px;font-size:17px;font-variant-numeric:tabular-nums}.pr th{font-size:14px;color:var(--mu);font-weight:500;border:0}.pr td{padding:10px 6px}.pr td:first-child,.pr td:last-child{font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px;text-align:center;border-top:1px solid var(--bd)}td{direction:ltr}
@@ -60,7 +63,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px;text-
 <div><span>التراكمي من 5</span><b id="cum">-</b></div>
 <div class="t"><span id="ln">الفصلي</span><b id="sem">-</b></div>
 <p id="inf" role="status"></p></div>
-<nav aria-label="الصفحات"><button class="b" data-p="0">درجاتي</button><button class="b" data-p="1">توقعات</button><button class="b" data-p="2">التخرج</button></nav>
+<nav aria-label="الصفحات"><button class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>درجاتي</button><button class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8 14l3 3 5-6"/></svg>سنتي</button><button class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 15l4-5 3 3 5-7"/></svg>توقعات</button><button class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5zM6 11v5c3 3 9 3 12 0v-5"/></svg>التخرج</button></nav>
 <section hidden><div class="card pad"><h2>كم يصير معدلك مع كل تقدير؟</h2><p>اختر المادة الكبيرة، وتشوف معدل سنتها والتراكمي لو جبت فيها كل تقدير.</p>
 <label for="pc">المادة</label><select id="pc"></select><table class="pr"><thead><tr><th>لو جبت</th><th>معدل السنة</th><th>التراكمي</th></tr></thead><tbody id="pt"></tbody></table><p id="pn"></p></div></section>
 <section hidden><div class="card pad"><h2>معدلك عند التخرج</h2><b class="big" id="gg">-</b><p id="gn"></p>
@@ -74,11 +77,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px;text-
 <p id="msg" role="status" style="margin-top:8px"></p></div>
 <details class="card"><summary><h2>سلم الدرجات</h2></summary><div class="in"><table><thead><tr><th>الدرجة</th><th>التقدير</th><th>النقاط</th></tr></thead><tbody id="sc"></tbody></table></div></details>
 </section>
+<section hidden><div class="card pad"><label for="yp" style="margin-top:0">السنة اللي أنت فيها</label><select id="yp"></select><p style="margin-top:8px">اكتب درجاتك في المدات والفاينلز أول بأول. إذا اكتملت المادة، درجتها تنزل لحالها في «درجاتي».</p></div><div id="yc"></div></section>
 </main>
 <script>
 // سلم جامعة الإمام عبدالرحمن بن فيصل (MBBS Student Handbook)
 const S=[[95,"A+",5],[90,"A",4.75],[85,"B+",4.5],[80,"B",4],[75,"C+",3.5],[70,"C",3],[65,"D+",2.5],[60,"D",2],[0,"F",1]];
-const c=(n,h)=>({n,h:String(h),g:""});
+const c=(n,h)=>({n,h:String(h),g:"",b:seed(n)});
 const PLAN=()=>[
 {n:"سنة أولى، المستوى 1",o:"",c:[c("English 101",5),c("Biology",2),c("Chemistry",1),c("Physics",1),c("العقيدة والأسرة",2),c("Computer Skills",2),c("Learning Skills",2)]},
 {n:"سنة أولى، المستوى 2",o:"",c:[c("English 101",2),c("English 102",3),c("Biology",1),c("Chemistry",1),c("Physics",1),c("المهارات اللغوية",2),c("الصحة واللياقة",1),c("Communication Skills",2)]},
@@ -87,6 +91,10 @@ const PLAN=()=>[
 {n:"سنة رابعة",o:"",c:[c("MED 401",40)]},
 {n:"سنة خامسة",o:"",c:[c("Woman Health",8),c("Child Health",8),c("Mental Health",8),c("Family Medicine",8),c("Health Service Management",2),c("Health Economics",2)]},
 {n:"سنة سادسة",o:"",c:[c("Internal Medicine",8),c("Geriatrics",4),c("Forensic Medicine",3),c("Emergency Medicine",8),c("Surgery",8),c("Research Project",5),c("Selective Rotation",4)]}];
+// التقسيم من Tentative Assessment Plan 2026-2027 (MED 301): [الاسم، الوزن، الفصل]
+const A301=[["PBL",4,1],["SPC",3,1],["Midterm 1 (CVS)",8,1],["Midterm 2 (Respiration)",7,1],["Midterm 3 (GIT)",8,1],["Final MCQ & EMQ (Renal)",6,1],["Final SAQ (all S1 blocks)",6,1],["Clinical Skills",5,1],["OSPE",3,1],
+["PBL",4,2],["Field Exercise",3,2],["Midterm 1 (Endocrinology)",5,2],["Midterm 2 (Reproduction)",5,2],["Midterm 3 (Hematology)",5,2],["Final MCQ & EMQ (Neurology)",12,2],["Final SAQ (all S2 blocks)",6,2],["OSPE",5,2],["Clinical Skills",5,2]];
+const seed=n=>n==="MED 301"?A301.map(([n,w,t])=>({n,w:""+w,s:"",o:""+w,t:""+t})):[];
 const K="gpa-v2",$=i=>document.getElementById(i);
 const en=s=>String(s).trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫,،]/g,".").replace(/[٪%]/g,"");
 const num=s=>{s=en(s);return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
@@ -103,7 +111,7 @@ const f=(p,h)=>h?(Math.round((p/h+1e-9)*100)/100).toFixed(2):"-";
 console.assert(f(48.25,12)==="4.02"&&f(94.25,24)==="3.93"&&grade("89.9")[1]==="B+"&&grade("٩٥")[2]===5&&grade("4.5")===undefined,"gpa self-check");
 
 function clean(a){if(!Array.isArray(a))throw 0;const s=v=>String(v??"").slice(0,80);
- return a.slice(0,40).map(t=>({n:s(t.n),o:s(t.o),c:(Array.isArray(t.c)?t.c:[]).slice(0,60).map(x=>({n:s(x.n),h:s(x.h),g:s(x.g)}))}))}
+ return a.slice(0,40).map(t=>({n:s(t.n),o:s(t.o),c:(Array.isArray(t.c)?t.c:[]).slice(0,60).map(x=>({n:s(x.n),h:s(x.h),g:s(x.g),b:Array.isArray(x.b)?x.b.slice(0,60).map(a=>({n:s(a.n),w:s(a.w),s:s(a.s),o:s(a.o),t:s(a.t)})):seed(s(x.n))}))}))}
 const enc=a=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");
 const dec=s=>clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0)))));
 let D,canSave=true;
@@ -112,7 +120,7 @@ function save(){try{localStorage.setItem(K,JSON.stringify(D));canSave=true}catch
 
 function el(t,a={},...k){const e=document.createElement(t);for(const i in a)i in e?e[i]=a[i]:e.setAttribute(i,a[i]);e.append(...k);return e}
 let U=[];
-function field(o,k,a){const i=el("input",{autocomplete:"off",value:o[k],...a});i.oninput=()=>{o[k]=i.value;save();upd()};return i}
+function field(o,k,a,then=upd){const i=el("input",{autocomplete:"off",value:o[k],...a});i.oninput=()=>{o[k]=i.value;then();save()};return i}
 function draw(open){U=[];$("ts").replaceChildren(...D.map((t,ti)=>{
  const name=el("span"),sub=el("small"),g=el("b"),er=el("p",{className:"er",role:"status"});
  const rows=t.c.map((x,ci)=>{const l=el("span",{className:"l"}),h=field(x,"h",{inputMode:"decimal","aria-label":"الساعات"}),gr=field(x,"g",{placeholder:"-",autocapitalize:"characters","aria-label":"الدرجة"});
@@ -130,7 +138,7 @@ function draw(open){U=[];$("ts").replaceChildren(...D.map((t,ti)=>{
   el("div",{className:"ov"},el("label",{htmlFor:"o"+ti,textContent:"أو اكتب معدل الفصل جاهز من سجلك، وبيمشي بدل درجات المواد"}),o),
   el("div",{className:"bs"},el("button",{className:"b",textContent:"إضافة مادة",onclick(){t.c.push(c("",""));save();draw(ti);[...$("ts").children[ti].querySelectorAll(".row")].at(-1).querySelector("input").focus()}}),
    el("button",{className:"b",textContent:"تغيير اسم الفصل",onclick(){const n=prompt("اسم الفصل",t.n);if(n){t.n=n.slice(0,80);save();upd()}}}),
-   el("button",{className:"b",textContent:"حذف الفصل",onclick(){if(confirm("تحذف "+t.n+" بكل درجاته؟")){D.splice(ti,1);save();draw()}}}))))}));upd()}
+   el("button",{className:"b",textContent:"حذف الفصل",onclick(){if(confirm("تحذف "+t.n+" بكل درجاته؟")){D.splice(ti,1);save();draw()}}}))))}));upd();drawY()}
 const opts=()=>S.slice(0,8).map(r=>el("option",{textContent:r[1],value:r[1]}));
 let pick="";
 function predict(){const big=[];D.forEach((t,ti)=>t.c.forEach((x,ci)=>{if(hrs(x.h)>=20)big.push([ti,ci])}));
@@ -150,8 +158,40 @@ function grad(){const w=D.map((t,i)=>[t,i,left(t)]).filter(q=>q[2]),b=total(D);l
  $("gy").replaceChildren(...w.map(([t,i,l])=>{const s=el("select",{id:"y"+i},...opts());s.value=Y.get(t)||$("ga").value;s.onchange=()=>{Y.set(t,s.value);grad();$("y"+i).focus()};
   return el("label",{className:"y",htmlFor:"y"+i},el("span",{},t.n,el("small",{textContent:"باقي "+l+" ساعة"})),s)}))}
 $("ga").append(...opts());$("ga").onchange=()=>{Y.clear();grad()};$("pc").onchange=()=>{pick=$("pc").value;predict()};
-const tabs=[...document.querySelectorAll("nav button")],pages=[...document.querySelectorAll("section")],order=[2,0,1];
-function show(n){tabs.forEach((b,i)=>b.setAttribute("aria-pressed",i===n));pages.forEach((s,i)=>s.hidden=i!==order[n])}
+// سنتي: المدات والفاينلز. حالة التقييم: null فاضي، undefined غلط، رقم = اللي كسبته من الوزن
+const got=a=>{if(!en(a.s))return null;const v=num(a.s),w=num(a.w),o=en(a.o)?num(a.o):w;return o>0&&w>=0&&v<=o?v/o*w:undefined};
+const r2=v=>Math.round((v+1e-9)*100)/100;
+function sum(b){const z={w:0,e:0,d:0};for(const a of b){const w=num(a.w)||0,v=got(a);z.w+=w;if(v!=null){z.e+=v;z.d+=w}}z.left=z.w-z.d;return z}
+const fin=x=>{const z=sum(x.b);return x.b.length&&r2(z.w)===100&&x.b.every(a=>got(a)!=null)?String(r2(z.e)):""};
+function sync(x,was){const now=fin(x);if(now)x.g=now;else if(was&&x.g===was)x.g="";stale=true;upd()}
+const need=(z,t)=>{const n=t-z.e;if(n<=1e-9)return "مضمون";if(z.left<1e-9||n>z.left+1e-9)return "ما عاد يمديك";return (Math.ceil(n/z.left*1000-1e-6)/10)+"%"};
+let stale=false,yr=null,edit=null;
+function drawY(){const t=D.includes(yr)?yr:D.find(t=>t.c.some(x=>x.b.length&&!fin(x)))||D.find(left)||D[0];
+ $("yp").replaceChildren(...D.map((q,i)=>el("option",{value:i,textContent:q.n})));if(!t){$("yc").replaceChildren();return}$("yp").value=D.indexOf(t);
+ $("yc").replaceChildren(...t.c.map((x,ci)=>{const V=[],ed=edit===x,sub=el("small"),pc=el("b"),er=el("p",{className:"er",role:"status"});
+  let was=fin(x);const go=()=>{sync(x,was);was=fin(x);V.forEach(v=>v())},redo=()=>{go();save();drawY()};
+  const F=(a,k,o)=>field(a,k,o,go);
+  const add=g=>el("button",{className:"b",textContent:"إضافة تقييم",onclick(){x.b.push({n:"",w:"",s:"",o:"",t:g});edit=x;redo();[...$("yc").children[ci].querySelectorAll(".a.e")].filter((e,i)=>e.dataset.t===g).at(-1)?.querySelector("input").focus()}});
+  const row=a=>{if(ed){const w=F(a,"w",{inputMode:"decimal","aria-label":"الوزن"});V.push(()=>w.setAttribute("aria-invalid",!(num(a.w)>0)));
+    const e=el("div",{className:"a e"},F(a,"n",{dir:"auto","aria-label":"اسم التقييم",placeholder:"مثل Midterm"}),w,el("button",{className:"x",textContent:"×","aria-label":"حذف "+a.n,onclick(){if(a.s&&!confirm("تحذف "+a.n+" ودرجته؟"))return;x.b.splice(x.b.indexOf(a),1);redo()}}));e.dataset.t=a.t;return e}
+   const i=F(a,"s",{inputMode:"decimal",placeholder:"-","aria-label":"درجتك في "+a.n}),o=F(a,"o",{inputMode:"decimal",placeholder:a.w,"aria-label":"الدرجة الكاملة في "+a.n});
+   V.push(()=>{i.setAttribute("aria-invalid",got(a)===undefined);o.setAttribute("aria-invalid",en(a.o)!==""&&!(num(a.o)>0))});
+   return el("div",{className:"a"},el("span",{},el("bdi",{textContent:a.n||"بدون اسم"}),el("small",{textContent:"وزنها "+(a.w||"؟")})),i,el("i",{textContent:"من"}),o)};
+  const groups=[...new Set(x.b.map(a=>a.t))].flatMap(g=>{const l=x.b.filter(a=>a.t===g),q=el("span");V.push(()=>{const z=sum(l);q.textContent=z.d?"جمعت "+r2(z.e)+" من "+r2(z.d)+"، والكل "+r2(z.w):"من "+r2(z.w)});
+   return [el("h3",{},g?"الفصل "+(g==="1"?"الأول":"الثاني"):"التقييمات",q),...l.map(row),...(ed&&g?[add(g)]:[])]});
+  const st=["جمعت","خسرت","باقي"].map(n=>{const v=el("b");return [el("div",{},v,el("span",{textContent:n})),v]}),tb=el("tbody");
+  const stats=el("div",{className:"st"},...st.map(q=>q[0])),goal=el("div",{},el("h3",{textContent:"كم تحتاج؟"}),el("table",{className:"pr"},el("thead",{},el("tr",{},...["عشان تجيب","تحتاج في الباقي"].map(h=>el("th",{textContent:h})))),tb));
+  V.push(()=>{const z=sum(x.b),bad=x.b.some(a=>got(a)===undefined),ok=r2(z.w)===100;[z.e,z.d-z.e,z.left].forEach((v,i)=>st[i][1].textContent=r2(v));
+   pc.textContent=fin(x)?grade(x.g)[1]:z.d?r2(z.e/z.d*100).toFixed(1)+"%":"-";pc.dir="ltr";
+   sub.textContent=!x.b.length?"ما أضفت تقسيمها":fin(x)?"اكتملت، ودرجتها "+fin(x):z.d?"مستواك في اللي نزل لين الحين":"ما عبيت شي منها";
+   er.textContent=bad?"فيه درجة غلط: لازم تكون رقم وما تتعدى الدرجة الكاملة.":x.b.length&&!ok?"مجموع الأوزان "+r2(z.w)+"، ولازم يصير 100 عشان تنحسب المادة.":"";
+   stats.hidden=!x.b.length;goal.hidden=!x.b.length||!ok;tb.replaceChildren(...S.slice(0,8).map(q=>el("tr",{},el("td",{textContent:q[1]}),el("td",{textContent:need(z,q[0]),dir:"auto"}))))});
+  const card=el("details",{className:"card",open:ci===0||ed},el("summary",{},el("h2",{},el("bdi",{textContent:x.n||"مادة"}),sub),pc),el("div",{className:"in"},stats,er,...groups,goal,
+   el("div",{className:"bs"},...(ed&&x.b.some(a=>a.t)?[]:[add(x.b.at(-1)?.t||"")]),...(x.b.length?[el("button",{className:"b"+(ed?" p":""),textContent:ed?"تم":"تعديل التقسيم والأوزان",onclick(){edit=ed?null:x;drawY()}})]:[]))));
+  V.forEach(v=>v());return card}))}
+$("yp").onchange=()=>{yr=D[$("yp").value];edit=null;drawY()};
+const tabs=[...document.querySelectorAll("nav button")],pages=[...document.querySelectorAll("section")],order=[2,3,0,1];
+function show(n){if(n===0&&stale){stale=false;draw()}if(n===1)drawY();tabs.forEach((b,i)=>b.setAttribute("aria-pressed",i===n));pages.forEach((s,i)=>s.hidden=i!==order[n])}
 tabs.forEach((b,i)=>b.onclick=()=>show(i));show(0);
 function upd(){U.forEach(u=>u());predict();grad();let p=0,h=0,last;for(const t of D){const r=calc(t);p+=r.p;h+=r.h;if(r.h)last=[t,r]}
  $("cum").textContent=f(p,h);$("sem").textContent=last?f(last[1].p,last[1].h):"-";$("ln").textContent=last?last[0].n:"الفصلي";
