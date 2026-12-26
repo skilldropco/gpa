@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-title" content="معدلي">
+<title>معدلي</title>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f2ed;--card:#fff;--tx:#1b1c1a;--mu:#66655e;--bd:#dddbd0;--ac:#0f766e;--on:#fff;--er:#b42318;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121315;--card:#1d1f23;--tx:#ecebe6;--mu:#a5a49a;--bd:#363a42;--ac:#2dd4bf;--on:#0b2b28;--er:#ff8a7a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+main{max-width:680px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(40px + env(safe-area-inset-bottom,0px))}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.hero{background:#115e57;color:#fff;border-radius:20px;padding:18px;margin-bottom:14px;display:grid;grid-template-columns:3fr 2fr;gap:4px 16px}
+.hero h1{grid-column:1/-1;font-size:16px;font-weight:600;margin:0 0 6px}
+.hero b{display:block;font-size:52px;line-height:1.1;font-variant-numeric:tabular-nums}
+.hero .t b{font-size:32px;line-height:57px}
+.hero span,.hero p{font-size:14px}.hero p{grid-column:1/-1;margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin-bottom:12px}
+summary{list-style:none;cursor:pointer;padding:14px;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid var(--mu);border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin-top:-4px}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+summary h2{font-size:17px;margin:0;flex:1}
+summary h2 small{display:block;color:var(--mu);font-size:13px;font-weight:400}
+summary b{font-size:22px;font-variant-numeric:tabular-nums}
+.in{padding:0 14px 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 52px 72px 34px 36px;gap:6px;align-items:center;margin-bottom:6px}
+.hd{color:var(--mu);font-size:13px;margin-bottom:2px}.hd span:not(:first-child){text-align:center}
+input{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);padding:8px;font-size:16px}
+.row input:not(:first-child),.ov input{text-align:center}
+input[aria-invalid=true]{border:2px solid var(--er)}
+.l{text-align:center;font-weight:600;direction:ltr}
+.x{border:0;background:none;color:var(--mu);min-height:44px;font-size:20px;padding:0}
+.ov{display:flex;align-items:center;gap:10px;border-top:1px solid var(--bd);margin-top:12px;padding-top:12px;font-size:14px}
+.ov label{flex:1}.ov input{width:84px;flex:none}
+.er{color:var(--er);font-size:14px;margin:4px 0}.er:empty{display:none}
+.bs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.b{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;min-height:44px;padding:8px 14px;font-size:15px}
+.p{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+.pad{padding:14px}.pad h2{font-size:17px;margin:0 0 4px}.pad p{margin:0;color:var(--mu);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px;text-align:center;border-top:1px solid var(--bd)}td{direction:ltr}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><h1>معدلي</h1>
+<div><span>التراكمي من 5</span><b id="cum">-</b></div>
+<div class="t"><span id="ln">الفصلي</span><b id="sem">-</b></div>
+<p id="inf" role="status"></p></div>
+<div id="ts"></div>
+<button class="b p" id="add" style="width:100%;margin-bottom:12px">إضافة فصل</button>
+<div class="card pad"><h2>احفظ نسخة من درجاتك</h2>
+<p>درجاتك محفوظة في هذا الجهاز بس، وما تنرفع لأي مكان. انسخ الرابط وخله عندك، تسترجع منه كل شي أو تنقله لجهاز ثاني. اللي معه هذا الرابط يشوف درجاتك.</p>
+<div class="bs"><button class="b" id="cp">نسخ رابط درجاتي</button><button class="b" id="rs">استرجاع من رابط</button></div>
+<p id="msg" role="status" style="margin-top:8px"></p></div>
+<details class="card"><summary><h2>سلم الدرجات</h2></summary><div class="in"><table><thead><tr><th>الدرجة</th><th>التقدير</th><th>النقاط</th></tr></thead><tbody id="sc"></tbody></table></div></details>
+</main>
+<script>
+// سلم جامعة الإمام عبدالرحمن بن فيصل (MBBS Student Handbook)
+const S=[[95,"A+",5],[90,"A",4.75],[85,"B+",4.5],[80,"B",4],[75,"C+",3.5],[70,"C",3],[65,"D+",2.5],[60,"D",2],[0,"F",1]];
+const c=(n,h)=>({n,h:String(h),g:""});
+const PLAN=()=>[
+{n:"سنة أولى، المستوى 1",o:"",c:[c("English 101",5),c("Biology",2),c("Chemistry",1),c("Physics",1),c("العقيدة والأسرة",2),c("Computer Skills",2),c("Learning Skills",2)]},
+{n:"سنة أولى، المستوى 2",o:"",c:[c("English 101",2),c("English 102",3),c("Biology",1),c("Chemistry",1),c("Physics",1),c("المهارات اللغوية",2),c("الصحة واللياقة",1),c("Communication Skills",2)]},
+{n:"سنة ثانية",o:"",c:[c("MED 201",40),c("تاريخ المملكة",2),c("الأخلاق والقيم",2)]},
+{n:"سنة ثالثة",o:"",c:[c("MED 301",40),c("ريادة الأعمال",2)]}];
+const K="gpa-v1",$=i=>document.getElementById(i);
+const en=s=>String(s).trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫,،]/g,".").replace(/[٪%]/g,"");
+const num=s=>{s=en(s);return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
+// null = فاضي، undefined = غلط. الأرقام من 5 وتحت مرفوضة لأنها غالبًا نقاط مو درجة من 100
+function grade(s){s=en(s).toUpperCase().replace(/\s/g,"");if(!s)return null;
+ const l=S.find(r=>r[1]===s);if(l)return l;const v=num(s);return v>5&&v<=100?S.find(r=>v>=r[0]):undefined}
+const hrs=s=>{const v=num(s);return v>0&&v<=100?v:NaN};
+const over=s=>{if(!en(s))return null;const v=num(s);return v>=1&&v<=5?v:undefined};
+function calc(t){let h=0,p=0,all=0;for(const x of t.c){const w=hrs(x.h),g=grade(x.g);if(!w)continue;all+=w;if(g){h+=w;p+=w*g[2]}}
+ const o=over(t.o);return o?{h:all,p:all*o}:{h,p}}
+const f=(p,h)=>h?(Math.round((p/h+1e-9)*100)/100).toFixed(2):"-";
+console.assert(f(48.25,12)==="4.02"&&f(94.25,24)==="3.93"&&grade("89.9")[1]==="B+"&&grade("٩٥")[2]===5&&grade("4.5")===undefined,"gpa self-check");
+
+function clean(a){if(!Array.isArray(a))throw 0;const s=v=>String(v??"").slice(0,80);
+ return a.slice(0,40).map(t=>({n:s(t.n),o:s(t.o),c:(Array.isArray(t.c)?t.c:[]).slice(0,60).map(x=>({n:s(x.n),h:s(x.h),g:s(x.g)}))}))}
+const enc=a=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");
+const dec=s=>clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0)))));
+let D,canSave=true;
+try{const r=localStorage.getItem(K);D=r?clean(JSON.parse(r)):PLAN()}catch(e){D=PLAN()}
+function save(){try{localStorage.setItem(K,JSON.stringify(D));canSave=true}catch(e){canSave=false}}
+
+function el(t,a={},...k){const e=document.createElement(t);for(const i in a)i in e?e[i]=a[i]:e.setAttribute(i,a[i]);e.append(...k);return e}
+let U=[];
+function field(o,k,a){const i=el("input",{autocomplete:"off",value:o[k],...a});i.oninput=()=>{o[k]=i.value;save();upd()};return i}
+function draw(open){U=[];$("ts").replaceChildren(...D.map((t,ti)=>{
+ const name=el("span"),sub=el("small"),g=el("b"),er=el("p",{className:"er",role:"status"});
+ const rows=t.c.map((x,ci)=>{const l=el("span",{className:"l"}),h=field(x,"h",{inputMode:"decimal","aria-label":"الساعات"}),gr=field(x,"g",{placeholder:"-",autocapitalize:"characters","aria-label":"الدرجة"});
+  U.push(()=>{const v=grade(x.g);l.textContent=v?v[1]:"";gr.setAttribute("aria-invalid",v===undefined);h.setAttribute("aria-invalid",!hrs(x.h))});
+  return el("div",{className:"row"},field(x,"n",{dir:"auto","aria-label":"اسم المادة",placeholder:"المادة"}),h,gr,l,
+   el("button",{className:"x",textContent:"×","aria-label":"حذف المادة",onclick(){if((x.n||x.g)&&!confirm("تحذف المادة "+x.n+"؟"))return;t.c.splice(ci,1);save();draw(ti)}}))});
+ const o=field(t,"o",{id:"o"+ti,inputMode:"decimal",placeholder:"4.50"});
+ U.push(()=>{const r=calc(t),ov=over(t.o);name.textContent=t.n||"فصل بدون اسم";g.textContent=f(r.p,r.h);
+  let p=0,h=0;for(const q of D.slice(0,ti+1)){const z=calc(q);p+=z.p;h+=z.h}
+  sub.textContent=r.h?r.h+" ساعة، والتراكمي لين هنا "+f(p,h):"ما عبيت درجاته";
+  o.setAttribute("aria-invalid",ov===undefined);
+  er.textContent=ov===undefined?"معدل الفصل لازم يكون بين 1 و 5.":t.c.some(x=>grade(x.g)===undefined)?"اكتب الدرجة من 100 (مثل 92) أو التقدير (مثل A).":t.c.some(x=>!hrs(x.h))?"فيه مادة ساعاتها ناقصة، وما تنحسب لين تعبيها.":""});
+ return el("details",{className:"card",open:ti===open},el("summary",{},el("h2",{},name,sub),g),el("div",{className:"in"},
+  el("div",{className:"row hd"},el("span",{textContent:"المادة"}),el("span",{textContent:"ساعات"}),el("span",{textContent:"الدرجة"}),el("span"),el("span")),...rows,er,
+  el("div",{className:"ov"},el("label",{htmlFor:"o"+ti,textContent:"أو اكتب معدل الفصل جاهز من سجلك، وبيمشي بدل درجات المواد"}),o),
+  el("div",{className:"bs"},el("button",{className:"b",textContent:"إضافة مادة",onclick(){t.c.push(c("",""));save();draw(ti);[...$("ts").children[ti].querySelectorAll(".row")].at(-1).querySelector("input").focus()}}),
+   el("button",{className:"b",textContent:"تغيير اسم الفصل",onclick(){const n=prompt("اسم الفصل",t.n);if(n){t.n=n.slice(0,80);save();upd()}}}),
+   el("button",{className:"b",textContent:"حذف الفصل",onclick(){if(confirm("تحذف "+t.n+" بكل درجاته؟")){D.splice(ti,1);save();draw()}}}))))}));upd()}
+function upd(){U.forEach(u=>u());let p=0,h=0,last;for(const t of D){const r=calc(t);p+=r.p;h+=r.h;if(r.h)last=[t,r]}
+ $("cum").textContent=f(p,h);$("sem").textContent=last?f(last[1].p,last[1].h):"-";$("ln").textContent=last?last[0].n:"الفصلي";
+ $("inf").textContent=!canSave?"تنبيه: المتصفح مانع الحفظ. لا تعتمد عليه، أو افتحه بدون التصفح الخاص.":h?"محسوب على "+h+" ساعة. المواد الفاضية ما تنحسب.":"افتح أي فصل تحت وعب درجاتك، وتنحفظ لحالها."}
+$("add").onclick=()=>{D.push({n:"فصل "+(D.length+1),o:"",c:[c("","")]});save();draw(D.length-1);$("ts").lastChild.scrollIntoView({block:"center"})};
+$("cp").onclick=async()=>{const u=location.href.split("#")[0]+"#d="+enc(D);try{await navigator.clipboard.writeText(u);$("msg").textContent="انتسخ الرابط. احفظه في الملاحظات عندك."}catch(e){prompt("انسخ الرابط:",u)}};
+function load(s){let n;try{n=dec(s.split("#d=")[1].trim())}catch(e){$("msg").textContent="الرابط مو كامل أو غلط، وما تغير شي في درجاتك.";return}
+ if(D.some(t=>t.o||t.c.some(x=>x.g))&&JSON.stringify(D)!==JSON.stringify(n)&&!confirm("عندك درجات محفوظة هنا. تستبدلها باللي في الرابط؟"))return;
+ D=n;save();draw();$("msg").textContent="رجعت درجاتك."}
+$("rs").onclick=()=>{const s=prompt("الصق رابط درجاتك:");if(s)load(s)};
+$("sc").append(...S.map((r,i)=>el("tr",{},...[i===8?"< 60":r[0]+" – "+(i?"< "+S[i-1][0]:100),r[1],r[2].toFixed(2)].map(v=>el("td",{textContent:v})))));
+function fromHash(){if(location.hash.startsWith("#d=")){const s=location.hash;history.replaceState(null,"",location.pathname);load(s)}}
+draw();fromHash();addEventListener("hashchange",fromHash);
+navigator.storage?.persist?.();
+</script>
+</body>
+</html>
