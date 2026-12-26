@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0f766e">
 <meta name="apple-mobile-web-app-title" content="معدلي">
 <title>معدلي</title>
-<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png?2"><link rel="apple-touch-icon" href="icon.png?2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#f3f2ed;--card:#fff;--tx:#1b1c1a;--mu:#66655e;--bd:#dddbd0;--ac:#0f766e;--on:#fff;--er:#b42318;color-scheme:light}
@@ -19,7 +19,7 @@ button,input{font:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .hero{background:#115e57;color:#fff;border-radius:20px;padding:18px;margin-bottom:14px;display:grid;grid-template-columns:3fr 2fr;gap:4px 16px}
-.hero h1{grid-column:1/-1;font-size:16px;font-weight:600;margin:0 0 6px}
+.hero h1{grid-column:1/-1;font-size:18px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:10px}.hero img{border-radius:10px;border:1px solid rgba(255,255,255,.35)}
 .hero b{display:block;font-size:52px;line-height:1.1;font-variant-numeric:tabular-nums}
 .hero .t b{font-size:32px;line-height:57px}
 .hero span,.hero p{font-size:14px}.hero p{grid-column:1/-1;margin:8px 0 0}
@@ -51,7 +51,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px;text-
 </head>
 <body>
 <main>
-<div class="hero"><h1>معدلي</h1>
+<div class="hero"><h1><img src="icon.png?2" alt="" width="40" height="40">معدلي</h1>
 <div><span>التراكمي من 5</span><b id="cum">-</b></div>
 <div class="t"><span id="ln">الفصلي</span><b id="sem">-</b></div>
 <p id="inf" role="status"></p></div>
